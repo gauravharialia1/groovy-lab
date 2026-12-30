@@ -38,8 +38,3 @@ reverse()	                            Reverse order
 
 */
 
-println "The size of list is:  ${applications.size()}"
-
-for (apps in ${applications.size()})
-    println "apps"
- }
