@@ -1,3 +1,4 @@
+import Deployment
 import Employee
 /*
 ==================================================
@@ -215,3 +216,94 @@ emp.setSalary(-10000)
 println "------------------------------"
 
 println "Employee Name: ${emp.employeeName}"
+
+
+println "=========================================="
+println "               EXAMPLE-2                  "
+println "=========================================="
+
+
+class Deployment {
+
+    // Private fields: internal data
+    private String applicationName = "CRM"
+    private String environment = "DEV"
+    private int replicaCount = 3
+
+
+    // Setter: Application Name
+    def setApplicationName(String name) {
+
+        if (name != null && !name.trim().isEmpty()) {
+            this.applicationName = name.trim()
+        } else {
+            println "Invalid application name"
+        }
+    }
+
+
+    // Setter: Environment
+    def setEnvironment(String env) {
+
+        if (env in ["DEV", "LAB", "PROD"]) {
+            this.environment = env
+        } else {
+            println "Invalid environment"
+        }
+    }
+
+
+    // Setter: Replica Count
+    def setReplicaCount(int count) {
+
+        if (count > 0) {
+            this.replicaCount = count
+        } else {
+            println "Invalid replica count"
+        }
+    }
+
+
+    // Getters: Read internal data
+    def getApplicationName() {
+        return applicationName
+    }
+
+    def getEnvironment() {
+        return environment
+    }
+
+    def getReplicaCount() {
+        return replicaCount
+    }
+
+
+    // Display configuration
+    def showConfiguration() {
+
+        println "\nDeployment Configuration"
+        println "-----------------------"
+        println "Application : ${applicationName}"
+        println "Environment : ${environment}"
+        println "Replicas    : ${replicaCount}"
+    }
+}
+
+
+// Create object
+
+def app = new Deployment()
+
+// Update configuration through setters
+app.setApplicationName("NGRC")
+app.setEnvironment("LAB")
+app.setReplicaCount(2)
+
+// Read configuration
+app.showConfiguration()
+
+
+// Try invalid values
+app.setEnvironment("INVALID")
+app.setReplicaCount(-5)
+app.showConfiguration()

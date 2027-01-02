@@ -106,6 +106,42 @@ app.startServer()
 // 5. super keyword : Isse child class parent class ke method ya constructor ko access kar sakti hai.
 // ================================================
 
+
+// OOP mein do important keywords hain:
+//Keyword	        Meaning
+//this	            Current class ke current object ko refer karta hai
+//super	            Parent class ke inherited members ko refer karta hai
+
+println "-------------------------------------------------"
+
+println "super and this example"
+
+class EmployeeDetails {
+
+    def showDetails() {
+        println "Employee details"
+    }
+}
+
+class DeveloperDetails extends EmployeeDetails {
+
+    def showDetails() {
+        println "Developer details"
+    }
+
+    def display() {
+        this.showDetails()
+        super.showDetails()
+    }
+}
+
+def devnew = new DeveloperDetails()
+
+devnew.display()
+
+
+println "-------------------------------------------------"
+
 class Employee1 {
     def showDetails() {
         println "Employee details"
